@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duocuc.metavetproyect.controlador.MainController"
+            prefWidth="880.0" prefHeight="540.0">
+
+    <top>
+        <Label text="MetaVet - Registro de Atenciones">
+            <padding>
+                <Insets top="10" right="15" bottom="5" left="15"/>
+            </padding>
+        </Label>
+    </top>
+
+    <left>
+        <VBox spacing="8.0" prefWidth="300.0">
+            <padding>
+                <Insets top="10" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <Label text="Datos de la Atención"/>
+            <ComboBox fx:id="cmbTipoAtencion" maxWidth="Infinity" onAction="#actualizarCamposPorTipo"/>
+            <TextField fx:id="txtCodigo" promptText="Código"/>
+            <TextField fx:id="txtNombreMascota" promptText="Nombre mascota"/>
+            <TextField fx:id="txtPesoMascota" promptText="Peso (kg)"/>
+
+            <Separator/>
+            <Label text="Datos del Tutor"/>
+            <TextField fx:id="txtRutTutor" promptText="RUT"/>
+            <TextField fx:id="txtNombreTutor" promptText="Nombre tutor"/>
+            <TextField fx:id="txtTelefonoTutor" promptText="Teléfono"/>
+
+            <Separator/>
+            <Label text="Detalle"/>
+            <TextField fx:id="txtTipoExamen" promptText="Tipo de examen"/>
+            <CheckBox fx:id="chkUrgente" text="Urgente"/>
+            <CheckBox fx:id="chkCorteUnas" text="Corte de uñas"/>
+
+            <HBox spacing="10.0">
+                <Button text="Registrar" onAction="#Registrar" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                <Button text="Limpiar" onAction="#limpiarFormulario" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            </HBox>
+
+            <Label fx:id="lblMensaje" wrapText="true"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="10.0">
+            <padding>
+                <Insets top="10" right="15" bottom="15" left="5"/>
+            </padding>
+
+            <TableView fx:id="tblAtenciones" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="45"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="120"/>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="80"/>
+                    <TableColumn fx:id="colMascota" text="Mascota" prefWidth="100"/>
+                    <TableColumn fx:id="colTutor" text="Tutor" prefWidth="130"/>
+                    <TableColumn fx:id="colCosto" text="Costo Final" prefWidth="95"/>
+                </columns>
+            </TableView>
+
+            <HBox alignment="CENTER_RIGHT">
+                <Button text="Eliminar" onAction="#Eliminar"/>
+            </HBox>
+        </VBox>
+    </center>
+
+</BorderPane>

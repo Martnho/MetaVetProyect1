@@ -1,0 +1,17 @@
+CREATE DATABASE IF NOT EXISTS metavet CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE metavet;
+
+CREATE TABLE IF NOT EXISTS atencion (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    tipo VARCHAR(50) NOT NULL,
+    codigo VARCHAR(30) NOT NULL UNIQUE,
+    nombre_mascota VARCHAR(80) NOT NULL,
+    peso_mascota DOUBLE NOT NULL,
+    rut_tutor VARCHAR(15) NOT NULL,
+    nombre_tutor VARCHAR(100) NOT NULL,
+    telefono_tutor VARCHAR(15) NOT NULL,
+    tipo_examen VARCHAR(80),
+    urgente BOOLEAN DEFAULT FALSE,
+    incluye_corte_unas BOOLEAN DEFAULT FALSE,
+    costo_final DOUBLE NOT NULL
+);
